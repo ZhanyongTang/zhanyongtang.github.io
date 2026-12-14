@@ -162,7 +162,7 @@ time{font-weight:600;font-size:16px;padding-top:2px;letter-spacing:.01em;color:v
  #tools{margin-bottom:18px}
 }
 @media(max-width:510px){
- .pub-tabs button{flex:1 1 0;flex-direction:column;font-size:15px;gap:2px;padding:6px 0;min-width:0}
+ .pub-tabs button{flex:1 0 auto;flex-direction:column;font-size:15px;gap:2px;padding:6px 0}
  .pub-tabs button small,.pub-tabs button[aria-selected=true] small{font-size:14px;background:transparent;padding:0}
  .pub-tabs:not([hidden])+#publication-panel :is(.area-group,.paper){scroll-margin-top:91px}
 }
@@ -354,7 +354,7 @@ Reference for the page structure: https://zwang4.github.io/
       </div>
       <div class="pub-body">
         <div class="pub-tabs" role="tablist" aria-label="Publications by research area" hidden>
-          <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" data-area="all" aria-controls="publication-panel"><span>All papers</span><small>49</small></button>
+          <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" data-area="all" aria-controls="publication-panel"><span>Selected Papers</span><small>49</small></button>
           <button type="button" role="tab" id="tab-compilers" aria-selected="false" tabindex="-1" data-area="compilers" aria-controls="publication-panel"><span>Compilers</span><small>12</small></button>
           <button type="button" role="tab" id="tab-security" aria-selected="false" tabindex="-1" data-area="security" aria-controls="publication-panel"><span>Security</span><small>20</small></button>
           <button type="button" role="tab" id="tab-sensing" aria-selected="false" tabindex="-1" data-area="sensing" aria-controls="publication-panel"><span>Sensing</span><small>17</small></button>
