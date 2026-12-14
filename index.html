@@ -35,7 +35,7 @@ p a,.news-list a{font-weight:560}
 .sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .skip:focus{position:fixed;z-index:12;top:12px;left:12px;background:white;padding:7px 18px}
 .top{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--hair)}
-.bar,nav,.brand,#toggle,.profiles,.profiles a,.fields h3,.detail-link,.filters,#more,.bottom,.bottom a,address a{display:flex;align-items:center}
+.bar,nav,.brand,#toggle,.profiles,.profiles a,.fields h3,.detail-link,.pub-tabs,.bottom,.bottom a,address a{display:flex;align-items:center}
 .bar{min-height:76px;justify-content:space-between;gap:24px}
 .brand{color:var(--navy);font:620 25px/1 var(--serif);letter-spacing:-.035em;gap:11px;white-space:nowrap}
 .brand:hover,nav a:hover{text-decoration:none}
@@ -82,23 +82,97 @@ time{font-weight:600;font-size:16px;padding-top:2px;letter-spacing:.01em;color:v
 .sub{font:600 24px/1.25 var(--serif);letter-spacing:-.015em;margin:24px 0 8px}
 .detail-link{width:fit-content;font-weight:600;font-size:16px;gap:5px;margin-top:14px;line-height:1.4;flex-wrap:wrap}
 .detail-link span{font-weight:400}
-.detail-link .ico,.paper h3 .ico,address .ico{width:17px;height:17px}
-.pub-heading .detail-link{margin-top:17px}
-.filters{flex-wrap:wrap;gap:7px;border-bottom:1px solid var(--hair);padding-bottom:20px}
-.filters button,#more{font-weight:570;font-size:16px;padding:6px 17px;border:1px solid #ccdadd;border-radius:5px;color:var(--teal)}
-.filters button:hover,#more:hover{border-color:var(--teal);background:var(--light)}
-.filters button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
-.paper{padding:21px 0 22px;border-bottom:1px solid #e0e7ea;break-inside:avoid}
-.paper:last-child{border-bottom:0;padding-bottom:0}
-.paper .venue{font-size:15px;font-weight:650;color:var(--teal);line-height:1.28;margin-bottom:6px;letter-spacing:.012em}
-.paper .venue span{color:var(--muted);font-weight:520}
-.paper h3{font-size:20.5px;line-height:1.29;font-weight:610;letter-spacing:-.012em}
-.paper h3 a{color:var(--navy)}
-.paper h3 a:hover{color:var(--teal)}
-.paper h3 .ico{color:var(--teal);vertical-align:-.09em;margin-left:1px}
+.detail-link .ico,.paper h4 .ico,address .ico{width:17px;height:17px}
+.fields article{display:flex;flex-direction:column}
+.fields p{margin-bottom:13px}
+.area-link{display:inline-flex;align-items:center;gap:5px;margin-top:auto;width:fit-content;font-size:16px;font-weight:600}
+.fields .area-link .ico{width:16px;height:16px;stroke-width:2}
+.pub-heading{align-self:start;position:sticky;top:calc(var(--offset) + 26px)}
+.pub-heading .scope{margin:10px 0 0;font-size:16.5px;color:var(--muted);line-height:1.48}
+.title-end,.authors strong,.scope span{white-space:nowrap}
+.pub-heading .detail-link{margin-top:21px}
+.pub-tabs{position:sticky;top:calc(var(--offset) - 5px);z-index:3;gap:8px;background:white;padding:11px 0 15px;margin:-11px 0 16px;border-bottom:1px solid var(--hair)}
+.pub-tabs button{font-weight:600;font-size:16.5px;padding:8px 16px;border-radius:6px;border:1px solid #bfd1d7;color:var(--teal);display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;line-height:1.3;min-height:42px}
+.pub-tabs button small{font-variant-numeric:tabular-nums;font-weight:550;font-size:14px;line-height:1.4;color:var(--deep);background:var(--light);padding:1px 6px;border-radius:5px;min-width:26px}
+.pub-tabs button:hover{background:var(--light);border-color:var(--teal)}
+.pub-tabs button[aria-selected=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.pub-tabs button[aria-selected=true] small{color:inherit;background:#ffffff25}
+.pub-tabs button:focus-visible{outline-offset:2px}
+.pub-tabs:not([hidden])+#publication-panel :is(.area-group,.paper){scroll-margin-top:81px}
+#publication-panel :is(input,select,button,a){scroll-margin-top:86px}
+#tools{margin-bottom:23px}
+.result-line,.result-count,.summaries{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.summaries{gap:8px;font-size:16px;color:var(--ink);cursor:pointer;white-space:nowrap;min-height:29px}
+.summaries input{width:16px;height:16px;accent-color:var(--teal);margin:0;cursor:pointer}
+.search-line{display:grid;grid-template-columns:minmax(0,1fr) 133px;gap:12px;margin:0 0 9px}
+.search-line input,.search-line select{border:1px solid #bfcfd6;border-radius:5px;min-width:0;color:var(--navy);background:white;padding:8px 12px;font:400 16px/1.4 var(--sans);height:44px;width:100%}
+.search-line select{cursor:pointer}
+.search-line input::placeholder{color:#5e7481;opacity:1}
+.search-line :focus-visible,.summaries input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.result-line{font-size:15.5px;color:var(--muted)}
+#clear{font-weight:600;color:var(--teal)}
+#clear:hover{text-decoration:underline;text-underline-offset:3px}
+.area-group:not([hidden])~.area-group{margin-top:44px}
+.area-group{scroll-margin-top:22px}
+.area-group h3{font:600 27px/1.28 var(--serif);letter-spacing:-.025em;display:flex;align-items:center;gap:12px;break-after:avoid;padding-bottom:14px;border-bottom:2px solid #bed9d8}
+.area-group h3 .ico{width:26px;height:26px;color:var(--teal);stroke-width:1.6}
+.area-group h3 small{margin-left:auto;white-space:nowrap;letter-spacing:0;font:500 16px/1.2 var(--sans);color:var(--muted)}
+.paper{padding:21px 0 22px;border-bottom:1px solid #e0e7ea;break-inside:avoid;overflow-wrap:anywhere;scroll-margin-top:9px}
+.paper:not(:has(~ .paper:not([hidden]))){border-bottom:0;padding-bottom:0}
+.paper:target{background:var(--light);box-shadow:0 0 0 9px var(--light);border-color:transparent}
+.paper .venue{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;font-size:15.5px;font-weight:650;color:var(--teal);line-height:1.3;margin-bottom:8px}
+.paper .venue .meta{color:var(--muted);font-weight:460;font-variant-numeric:tabular-nums}
+.rank,.accepted{display:inline-block;font-size:13px;font-weight:630;letter-spacing:.018em;line-height:1.4;padding:2px 7px;border-radius:4px}
+.rank{color:#38556a;background:#eef3f6;margin-left:2px}
+.accepted{color:#085951;background:#def2eb}
+.paper h4{font-size:20.5px;line-height:1.29;font-weight:610;letter-spacing:-.012em;margin:0;text-wrap:balance}
+.paper h4 a{color:var(--navy)}
+.paper h4 a:hover{color:var(--teal)}
+.paper h4 .ico{color:var(--teal);vertical-align:-.09em;margin-left:1px;width:17px;height:17px}
 .paper .authors{font-size:16.5px;line-height:1.46;color:var(--muted);margin-top:6px}
-#more{gap:9px;margin-top:20px;padding:8px 16px}
-#more[aria-expanded=true] .ico{transform:rotate(180deg)}
+.paper .note{font-size:17px;line-height:1.46;margin-top:8px}
+.brief .note{display:none}
+.pub-note{font-size:16px;line-height:1.5;margin-top:26px;padding-top:18px;border-top:1px solid var(--hair);color:var(--muted)}
+@media(max-width:950px){
+ .pub-tabs{gap:6px}
+ .pub-tabs button{font-size:16px;padding:8px 10px;gap:6px;flex:1}
+ .pub-tabs button small{min-width:21px;padding:1px 4px}
+ .pub-heading .scope{font-size:14.5px}
+ .area-group h3{font-size:24.5px}
+ .search-line{grid-template-columns:minmax(0,1fr) 112px}
+}
+@media(max-width:740px){
+ .area-link{margin:8px 0 0 36px}
+ .pub-heading{position:static;display:flex;flex-direction:column;align-items:start}
+ .pub-heading .scope{margin:-10px 0 0;font-size:16px}
+ .pub-heading a.detail-link{margin:5px 0 17px}
+ .pub-tabs{padding-block:10px 12px;margin:-10px 0 12px;gap:5px}
+ .pub-tabs button{font-size:15.5px;padding:8px 5px}
+ .search-line{gap:7px;grid-template-columns:minmax(0,1fr) 99px}
+ .search-line select,.search-line input{padding-inline:6px}
+ .search-line input::placeholder{font-size:14.5px}
+ .result-count{gap:10px}
+ .paper .venue{font-size:15px}
+ .paper .authors{font-size:16px}
+ .paper .note{font-size:16.5px}
+ .area-group h3{font-size:23px;gap:8px;line-height:1.18}
+ .area-group h3 .ico{width:23px;height:23px}
+ .area-group h3 small{font-size:15px}
+ .area-group:not([hidden])~.area-group{margin-top:35px}
+ #tools{margin-bottom:18px}
+}
+@media(max-width:510px){
+ .pub-tabs button{flex:1 1 0;flex-direction:column;font-size:15px;gap:2px;padding:6px 0;min-width:0}
+ .pub-tabs button small,.pub-tabs button[aria-selected=true] small{font-size:14px;background:transparent;padding:0}
+ .pub-tabs:not([hidden])+#publication-panel :is(.area-group,.paper){scroll-margin-top:91px}
+}
+@media(max-width:380px){
+ .pub-tabs button{font-size:14px}
+ .area-group h3{font-size:21px}
+ .area-group h3 small{font-size:14px}
+ .search-line{grid-template-columns:minmax(0,1fr) 92px}
+}
+@media(max-height:550px){.pub-heading{position:static}}
 .grants dt{font-size:20px;margin:20px 0 4px;line-height:1.36}
 .grants dd{line-height:1.49}
 .grants dd span,.awards small{display:block;color:var(--muted);margin-top:3px;font-size:16.5px}
@@ -133,7 +207,7 @@ address a{width:fit-content;gap:7px;margin-top:6px}
  .fields h3{align-items:start;flex-direction:column;gap:12px;font-size:19px}.fields p{font-size:16.5px}
  .row{grid-template-columns:22% 1fr;gap:5%;padding-block:40px}.row h2{font-size:28px}
  .news-list li{grid-template-columns:77px 1fr}.courses{grid-template-columns:1fr}
- .filters button{padding-inline:13px}
+
  address{grid-template-columns:.9fr 1.1fr;font-size:16.5px}
 }
 @media (max-width:740px){
@@ -144,11 +218,11 @@ address a{width:fit-content;gap:7px;margin-top:6px}
  .profiles a{font-size:16px}.profiles .ico{width:18px;height:18px}
  .research .wrap{padding:28px 0 32px}.research h2{margin-bottom:21px;font-size:29px}
  .fields{grid-template-columns:1fr;gap:21px}.fields article{border:none;padding:0}.fields h3{flex-direction:row;align-items:center;gap:10px}
- .fields p{margin:6px 0 0 36px;font-size:17px}.fields .ico{width:26px;height:26px}
+ .fields p{margin:6px 0 0 36px;font-size:17px}.fields h3 .ico{width:26px;height:26px}
  .row{display:block;padding:33px 0}.row>h2,.pub-heading h2{margin-bottom:20px;font-size:29px;max-width:none}
- .pub-heading .detail-link{margin:-9px 0 21px}.news-list li{display:block}.news-list time{display:block;padding:0;margin-bottom:3px;font-size:15px}
- .news-list{gap:16px}.sections{font-size:17.5px}.grants dt,.paper h3{font-size:19px}
- .filters{gap:6px;padding-bottom:16px}.filters button{font-size:15.5px;padding:6px 12px}
+ .news-list li{display:block}.news-list time{display:block;padding:0;margin-bottom:3px;font-size:15px}
+ .news-list{gap:16px}.sections{font-size:17.5px}.grants dt,.paper h4{font-size:19px}
+
  .awards li{grid-template-columns:41px auto;gap:10px}.sub{font-size:23px}
  footer .row{padding:34px 0}address{grid-template-columns:1fr;font-size:17px}.bottom{font-size:14px}.bottom a{flex:none}
 }
@@ -158,20 +232,21 @@ address a{width:fit-content;gap:7px;margin-top:6px}
  .identity p{font-size:15.5px;line-height:1.28}.location span{margin-inline:1px}.position{margin-top:9px}
  .position a{display:block}.position .comma{display:none}.location{margin-top:3px}
  .profiles{display:grid;grid-template-columns:1.13fr 1fr;gap:13px 10px}.profiles a{gap:5px;font-size:15.5px}
- .filters button{font-size:15px;padding:6px 9px}
+
  .bottom>span{max-width:53%}.brand{font-size:21px}.arch{width:35px}
 }
 @media (max-width:365px){
  .profiles{grid-template-columns:1fr 1fr}.profiles a{font-size:14px}.profiles .ico{width:15px}
- .wrap{width:91%}.filters button{padding:6px 7px;font-size:14px}.identity p{font-size:14px}
+ .wrap{width:91%}.identity p{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
- .top,.filters,#more,.bottom,.skip,.detail-link .ico,.paper .ico{display:none!important}
+ .top,#tools,.pub-tabs,.area-link,.bottom,.skip,.detail-link .ico,.paper .ico{display:none!important}
  body{font-size:11pt}.wrap{width:100%}.intro{grid-template-columns:25% 1fr;grid-template-areas:'pic id' 'pic bio' 'links links';padding:0 0 16px}
- h1{font-size:32pt}.position,.location,.summary,.fields p,.paper .authors,.paper .venue,.paper h3,.profiles a,.sections,footer address{font-size:11pt}
+ h1{font-size:32pt}.position,.location,.summary,.fields p,.paper .authors,.paper .venue,.paper h4,.profiles a,.sections,footer address{font-size:11pt}
  .row,.research .wrap,footer .row{display:block;padding:16px 0}.row h2,.research h2,.row>h2{max-width:none;font-size:18pt;margin:0 0 10px;break-after:avoid}
  .fields{display:block}.fields article{border:0;padding:0;margin:10px 0}.fields h3{font-size:12pt;flex-direction:row}.fields p{margin:3px 0}
+ .pub-heading{position:static}.area-group[hidden],.brief .note{display:block!important}.area-group h3 small{display:none}
  .paper,.paper[hidden]{display:block!important;padding:10px 0}
  li,dd,article,address{break-inside:avoid}h3,dt{break-after:avoid}
  footer,.research{background:white}footer,footer *,footer a,footer strong,footer h2{color:var(--navy)}
@@ -233,16 +308,19 @@ Reference for the page structure: https://zwang4.github.io/
         <h2>Research interests</h2>
         <div class="fields">
           <article>
-            <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-shield"/></svg>Software &amp; systems security</h3>
-            <p>We study how to protect software and user data, from private inference with transformer models to the security of voice assistants.</p>
+            <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-code"/></svg>Compilers &amp; languages</h3>
+            <p>We study how to make programs run faster while preserving their behavior. <a href="#fuseopt-2027">FuseOpt</a> combines GPU operations, and <a href="#grasp-2026">GRASP</a> schedules processor instructions.</p>
+            <a class="area-link" href="#area-compilers">View 12 papers <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-down"/></svg></a>
           </article>
           <article>
-            <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-code"/></svg>Compilers &amp; languages</h3>
-            <p>We test whether compilers preserve program behavior and use machine learning to improve instruction scheduling and GPU code generation.</p>
+            <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-shield"/></svg>Software &amp; systems security</h3>
+            <p>We study the security of <a href="#android-2017">Android pattern locks</a>, <a href="#captcha-2018">text CAPTCHAs</a>, and voice assistants, as well as ways to keep data private during inference.</p>
+            <a class="area-link" href="#area-security">View 20 papers <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-down"/></svg></a>
           </article>
           <article>
             <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-waves"/></svg>Wireless &amp; mobile sensing</h3>
-            <p>We use Wi-Fi, RFID, and wearable sensors to recognize activities across different environments and to study sleep patterns at home.</p>
+            <p>We use Wi-Fi, RFID, and wearables to study people and their surroundings. <a href="#tagtag-2019">Tagtag</a> identifies materials with RFID, while <a href="#sleepguard-2018">SleepGuard</a> tracks movement during sleep.</p>
+            <a class="area-link" href="#area-sensing">View 17 papers <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-down"/></svg></a>
           </article>
         </div>
       </div>
@@ -252,7 +330,7 @@ Reference for the page structure: https://zwang4.github.io/
     <section id="news" class="row">
       <h2>News</h2>
       <ul class="news-list">
-        <li><time datetime="2026-12">Dec 2026</time><span><a href="https://cs.nwu.edu.cn/info/1027/2438.htm">FuseOpt</a>, our work on deciding which tensor operations to combine on GPUs, was accepted at <strong>AAAI 2027</strong>. Yilei Liang is the first author.</span></li>
+        <li><time datetime="2026-12">Dec 2026</time><span><a href="#fuseopt-2027">FuseOpt</a>, our work on deciding which tensor operations to combine on GPUs, was <a href="https://cs.nwu.edu.cn/info/1027/2438.htm">accepted at AAAI 2027</a>. Yilei Liang is the first author.</span></li>
         <li><time datetime="2026-11">Nov 2026</time><span><a href="https://doi.org/10.1145/3830454.3846544">StickShield</a>, a flexible acoustic material designed to protect microphones from malicious voice commands, appeared at <strong>ACM CCS 2026</strong>.</span></li>
         <li><time datetime="2026-08">Aug 2026</time><span>Our <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/chen-yuntian">study of private inference for transformer models</a> appeared at <strong>USENIX Security 2026</strong>. We compared existing systems under the same experimental conditions.</span></li>
         <li><time datetime="2026-07">Jul 2026</time><span><strong>ACM ICS 2026</strong> featured <a href="https://doi.org/10.1145/3797905.3807840">GRASP</a>, our work on using graph reinforcement learning to schedule instructions on processors that execute several operations at once.</span></li>
@@ -268,92 +346,361 @@ Reference for the page structure: https://zwang4.github.io/
         <p>I supervise PhD and master’s students and advise undergraduates on research projects. If you are interested in working on compilers, software security, or sensing, please <a href="mailto:zytang@nwu.edu.cn">contact me by email</a>.</p>
       </div>
     </section>
-    <section id="publications" class="row">
+    <section id="publications" class="row" aria-labelledby="pubtitle">
       <div class="pub-heading">
-        <h2>Selected publications</h2>
+        <h2 id="pubtitle">Publications</h2>
+        <p class="scope">48 published · <span>1 accepted</span></p>
         <a href="https://scholar.google.com/citations?user=SgNEtJwAAAAJ&amp;hl=en" class="detail-link">Google Scholar <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a>
       </div>
       <div class="pub-body">
-        <div class="filters" role="group" aria-label="Filter by research area" hidden>
-          <button type="button" aria-pressed="true" data-filter="all">All papers</button>
-          <button type="button" aria-pressed="false" data-filter="security">Security</button>
-          <button type="button" aria-pressed="false" data-filter="compilers">Compilers</button>
-          <button type="button" aria-pressed="false" data-filter="sensing">Sensing</button>
+        <div class="pub-tabs" role="tablist" aria-label="Publications by research area" hidden>
+          <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" data-area="all" aria-controls="publication-panel"><span>All papers</span><small>49</small></button>
+          <button type="button" role="tab" id="tab-compilers" aria-selected="false" tabindex="-1" data-area="compilers" aria-controls="publication-panel"><span>Compilers</span><small>12</small></button>
+          <button type="button" role="tab" id="tab-security" aria-selected="false" tabindex="-1" data-area="security" aria-controls="publication-panel"><span>Security</span><small>20</small></button>
+          <button type="button" role="tab" id="tab-sensing" aria-selected="false" tabindex="-1" data-area="sensing" aria-controls="publication-panel"><span>Sensing</span><small>17</small></button>
         </div>
-        <span class="sr" role="status" id="results"></span>
-        <ol class="papers" id="papers">
-          <li class="paper" data-topic="security sensing">
-            <p class="venue">ACM CCS <span>· 2026</span></p>
-            <h3><a href="https://doi.org/10.1145/3830454.3846544">StickShield: Flexible Acoustic Metamaterial Defense for Securing Microphones Against Voice Attacks&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
-            <p class="authors">Zhiyuan Ning, <strong>Zhanyong Tang</strong>, JiaYi Xing, Rui Hou, Xiaojiang Chen</p>
+        <div id="publication-panel">
+        <div id="tools" hidden>
+          <div class="search-line">
+            <input id="query" type="search" aria-label="Search papers by title, author, venue or keyword" placeholder="Search papers or authors">
+            <select id="year" aria-label="Publication or conference year">
+              <option value="">All years</option>
+              <option value="2027">2027</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+              <option value="2019">2019</option>
+              <option value="2018">2018</option>
+              <option value="2017">2017</option>
+              <option value="2016">2016</option>
+            </select>
+          </div>
+          <div class="result-line">
+            <label class="summaries"><input type="checkbox" id="summaries" checked> Show summaries</label>
+            <div class="result-count">
+              <span role="status" id="results"></span>
+              <button type="button" id="clear" hidden>Clear filters</button>
+            </div>
+          </div>
+        </div>
+        <div id="papers">
+        <section class="area-group" id="area-compilers" aria-labelledby="label-compilers">
+          <h3 id="label-compilers"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-code"/></svg><span>Compilers &amp; languages</span><small>12 papers</small></h3>
+          <ol class="papers">
+          <li class="paper" id="fuseopt-2027" data-topic="compilers" data-year="2027" data-rank="A" data-venue="AAAI Conference on Artificial Intelligence" data-doi="">
+            <p class="venue"><span title="AAAI Conference on Artificial Intelligence">AAAI 2027</span>  <span class="rank">CCF A</span> <span class="accepted">Accepted</span></p>
+            <h4><a href="https://cs.nwu.edu.cn/info/1027/2438.htm" aria-label="FuseOpt: Bridging the Semantic Gap in GPU Tensor Compilation via Active Learning on Multi-Level IR">FuseOpt: Bridging the Semantic Gap in GPU Tensor Compilation via Active Learning on Multi-Level <span class="title-end">IR&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Yilei Liang, Jianbin Fang, Xinyi Li, Jie Ren, <strong>Zhanyong Tang</strong></p>
+            <p class="note">FuseOpt learns from several stages of compilation to decide which tensor operations run faster together on a GPU and which should run separately.</p>
           </li>
-          <li class="paper" data-topic="security">
-            <p class="venue">USENIX Security <span>· 2026</span></p>
-            <h3><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/chen-yuntian">SoK: Private Transformer-Based Model Inference&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
-            <p class="authors">Yuntian Chen, Tianpei Lu, <strong>Zhanyong Tang</strong>, Bingsheng Zhang, Zhiying Shi, Yuxiang Luan, Zhuzhu Wang</p>
-          </li>
-          <li class="paper" data-topic="compilers">
-            <p class="venue">ACM ICS <span>· 2026</span></p>
-            <h3><a href="https://doi.org/10.1145/3797905.3807840">GRASP: Optimizing VLIW Instruction Scheduling via Graph Reinforcement Learning&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="grasp-2026" data-topic="compilers" data-year="2026" data-rank="B" data-venue="International Conference on Supercomputing" data-doi="10.1145/3797905.3807840">
+            <p class="venue"><span title="International Conference on Supercomputing">ACM ICS 2026</span> <span class="meta">· pp. 93–105</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3797905.3807840" aria-label="GRASP: Optimizing VLIW Instruction Scheduling via Graph Reinforcement Learning">GRASP: Optimizing VLIW Instruction Scheduling via Graph Reinforcement <span class="title-end">Learning&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Zixu Wang, Weiyuan Tong, Jianbin Fang, Yao Zhang, Wei Wang, Jie Ren, <strong>Zhanyong Tang</strong></p>
+            <p class="note">GRASP learns which instructions a processor can schedule together by modeling their dependencies as a graph.</p>
           </li>
-          <li class="paper" data-topic="compilers">
-            <p class="venue">ACL <span>· 2026</span></p>
-            <h3><a href="https://aclanthology.org/2026.acl-long.527/">Lifting Optimized Binaries to Canonical Compiler IR via Structure-Aware Retrieval and Iterative Verification&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="paper-4" data-topic="compilers" data-year="2026" data-rank="A" data-venue="Annual Meeting of the Association for Computational Linguistics" data-doi="10.18653/v1/2026.acl-long.527">
+            <p class="venue"><span title="Annual Meeting of the Association for Computational Linguistics">ACL 2026</span> <span class="meta">· pp. 11498–11516</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://aclanthology.org/2026.acl-long.527/" aria-label="Lifting Optimized Binaries to Canonical Compiler IR via Structure-Aware Retrieval and Iterative Verification">Lifting Optimized Binaries to Canonical Compiler IR via Structure-Aware Retrieval and Iterative <span class="title-end">Verification&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Xiaoao Zhu, Jie Ren, Zhiqiang Li, Jie Zheng, <strong>Zhanyong Tang</strong>, Zheng Wang</p>
+            <p class="note">We study how to reconstruct a compiler’s intermediate representation from optimized machine code.</p>
           </li>
-          <li class="paper" data-topic="security sensing">
-            <p class="venue">ACM MobiCom <span>· 2025</span></p>
-            <h3><a href="https://doi.org/10.1145/3680207.3765246">MetaGuardian: Enhancing Voice Assistant Security through Advanced Acoustic Metamaterials&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
-            <p class="authors">Zhiyuan Ning, Zheng Wang, <strong>Zhanyong Tang</strong></p>
+          <li class="paper" id="paper-14" data-topic="compilers" data-year="2025" data-rank="B" data-venue="International Conference on Software Maintenance and Evolution" data-doi="10.1109/icsme64153.2025.00055">
+            <p class="venue"><span title="International Conference on Software Maintenance and Evolution">IEEE ICSME 2025</span> <span class="meta">· pp. 541–552</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1109/icsme64153.2025.00055" aria-label="Nüwa: Enhancing MLIR Fuzzing with LLM-Driven Generation and Adaptive Mutation">Nüwa: Enhancing MLIR Fuzzing with LLM-Driven Generation and Adaptive <span class="title-end">Mutation&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Bocan Cao, Weiyuan Tong, <strong>Zhanyong Tang</strong>, Zixu Wang, Hao Huang, Yuheng Yan</p>
+            <p class="note">Nüwa uses a language model to generate test programs for MLIR, a framework for building compilers.</p>
           </li>
-          <li class="paper" data-topic="compilers">
-            <p class="venue">ACM FSE <span>· 2025</span></p>
-            <h3><a href="https://doi.org/10.1145/3729372">Directed Testing in MLIR: Unleashing Its Potential by Overcoming the Limitations of Random Fuzzing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="paper-17" data-topic="compilers" data-year="2025" data-rank="A" data-venue="ACM International Conference on the Foundations of Software Engineering" data-doi="10.1145/3729372">
+            <p class="venue"><span title="ACM International Conference on the Foundations of Software Engineering">ACM FSE 2025</span> <span class="meta">· pp. 2288–2310</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3729372" aria-label="Directed Testing in MLIR: Unleashing Its Potential by Overcoming the Limitations of Random Fuzzing">Directed Testing in MLIR: Unleashing Its Potential by Overcoming the Limitations of Random <span class="title-end">Fuzzing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Weiyuan Tong, Zixu Wang, <strong>Zhanyong Tang</strong>, Jianbin Fang, Yuqun Zhang, Guixin Ye</p>
+            <p class="note">We examine how to direct tests toward parts of the MLIR compiler infrastructure that random testing rarely reaches.</p>
           </li>
-          <li class="paper" data-topic="security sensing">
-            <p class="venue">IEEE TDSC <span>· 2025</span></p>
-            <h3><a href="https://doi.org/10.1109/tdsc.2024.3525101">Scenario: User-Device Authentication on Smart IoTs Using Commodity RFID&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
-            <p class="authors">Weiyuan Tong, <strong>Zhanyong Tang</strong>, Zixu Wang, Huanting Wang, Guixin Ye, Shuangjiao Zhai, Zheng Wang</p>
+          <li class="paper" id="paper-21" data-topic="compilers" data-year="2024" data-rank="B" data-venue="International Symposium on Software Reliability Engineering" data-doi="10.1109/issre62328.2024.00040">
+            <p class="venue"><span title="International Symposium on Software Reliability Engineering">IEEE ISSRE 2024</span> <span class="meta">· pp. 331–342</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1109/issre62328.2024.00040" aria-label="History-driven Compiler Fuzzing via Assembling and Scheduling Bug-triggering Code Segments">History-driven Compiler Fuzzing via Assembling and Scheduling Bug-triggering Code <span class="title-end">Segments&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Zhenye Fan, Guixin Ye, Tianmin Hu, <strong>Zhanyong Tang</strong></p>
+            <p class="note">We study whether examples from past compiler failures can make new regression tests more effective.</p>
           </li>
-          <li class="paper" data-topic="security">
-            <p class="venue">ICSE <span>· 2024</span></p>
-            <h3><a href="https://doi.org/10.1145/3597503.3639212">Combining Structured Static Code Information and Dynamic Symbolic Traces for Software Vulnerability Prediction&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
-            <p class="authors">Huanting Wang, <strong>Zhanyong Tang</strong>, Shin Hwei Tan, Jie Wang, Yuzhe Liu, Hejun Fang, Chunwei Xia, Zheng Wang</p>
+          <li class="paper" id="paper-22" data-topic="compilers" data-year="2024" data-rank="A" data-venue="International Symposium on Software Testing and Analysis" data-doi="10.1145/3650212.3652120">
+            <p class="venue"><span title="International Symposium on Software Testing and Analysis">ACM ISSTA 2024</span> <span class="meta">· pp. 186–198</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3650212.3652120" aria-label="UPBEAT: Test Input Checks of Q# Quantum Libraries">UPBEAT: Test Input Checks of Q# Quantum <span class="title-end">Libraries&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Tianmin Hu, Guixin Ye, <strong>Zhanyong Tang</strong>, Shin Hwei Tan, Huanting Wang, Meng Li, Zheng Wang</p>
+            <p class="note">UPBEAT checks how Q# quantum libraries handle inputs that fall outside their documented requirements.</p>
           </li>
-          <li class="paper" data-topic="compilers">
-            <p class="venue">ESEC/FSE <span>· 2023</span></p>
-            <h3><a href="https://doi.org/10.1145/3611643.3616332">A Generative and Mutational Approach for Synthesizing Bug-Exposing Test Cases to Guide Compiler Fuzzing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="paper-25" data-topic="compilers" data-year="2023" data-rank="A" data-venue="ACM International Conference on the Foundations of Software Engineering" data-doi="10.1145/3611643.3616332">
+            <p class="venue"><span title="ACM International Conference on the Foundations of Software Engineering">ESEC/FSE 2023</span> <span class="meta">· pp. 1127–1139</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3611643.3616332" aria-label="A Generative and Mutational Approach for Synthesizing Bug-Exposing Test Cases to Guide Compiler Fuzzing">A Generative and Mutational Approach for Synthesizing Bug-Exposing Test Cases to Guide Compiler <span class="title-end">Fuzzing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Guixin Ye, Tianmin Hu, <strong>Zhanyong Tang</strong>, Zhenye Fan, Shin Hwei Tan, Bo Zhang, Wenxiang Qian, Zheng Wang</p>
+            <p class="note">Our work combines two ways to test a compiler, creating new programs and varying existing examples.</p>
           </li>
-          <li class="paper" data-topic="compilers">
-            <p class="venue">ACM CC <span>· 2022</span></p>
-            <h3><a href="https://doi.org/10.1145/3497776.3517769">Automating Reinforcement Learning Architecture Design for Code Optimization&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="paper-26" data-topic="compilers" data-year="2023" data-rank="B" data-venue="IEEE International Conference on Cluster Computing" data-doi="10.1109/cluster52292.2023.00027">
+            <p class="venue"><span title="IEEE International Conference on Cluster Computing">IEEE CLUSTER 2023</span> <span class="meta">· pp. 234–246</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1109/cluster52292.2023.00027" aria-label="Optimizing HPC I/O Performance with Regression Analysis and Ensemble Learning">Optimizing HPC I/O Performance with Regression Analysis and Ensemble <span class="title-end">Learning&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Zhangyu Liu, Cheng Zhang, Huijun Wu, Jianbin Fang, Lin Peng, Guixin Ye, <strong>Zhanyong Tang</strong></p>
+            <p class="note">We use performance measurements to predict how storage settings affect the time scientific programs spend reading and writing data.</p>
+          </li>
+          <li class="paper" id="paper-30" data-topic="compilers" data-year="2022" data-rank="B" data-venue="International Conference on Compiler Construction" data-doi="10.1145/3497776.3517769">
+            <p class="venue"><span title="International Conference on Compiler Construction">ACM CC 2022</span> <span class="meta">· pp. 129–143</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3497776.3517769" aria-label="Automating Reinforcement Learning Architecture Design for Code Optimization">Automating Reinforcement Learning Architecture Design for Code <span class="title-end">Optimization&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Huanting Wang, <strong>Zhanyong Tang</strong>, Cheng Zhang, Jiaqi Zhao, Chris Cummins, Hugh Leather, Zheng Wang</p>
+            <p class="note">We automate the choice of learning model for a compiler that optimizes code.</p>
           </li>
-          <li class="paper" data-topic="compilers">
-            <p class="venue">ACM PLDI <span>· 2021</span></p>
-            <h3><a href="https://doi.org/10.1145/3453483.3454054">Automated Conformance Testing for JavaScript Engines via Deep Compiler Fuzzing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="paper-34" data-topic="compilers" data-year="2021" data-rank="A" data-venue="ACM SIGPLAN Conference on Programming Language Design and Implementation" data-doi="10.1145/3453483.3454054">
+            <p class="venue"><span title="ACM SIGPLAN Conference on Programming Language Design and Implementation">ACM PLDI 2021</span> <span class="meta">· pp. 435–450</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3453483.3454054" aria-label="Automated Conformance Testing for JavaScript Engines via Deep Compiler Fuzzing">Automated Conformance Testing for JavaScript Engines via Deep Compiler <span class="title-end">Fuzzing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Guixin Ye, <strong>Zhanyong Tang</strong>, Shin Hwei Tan, Songfang Huang, Dingyi Fang, Xiaoyang Sun, Lizhong Bian, Haibo Wang, Zheng Wang</p>
+            <p class="note">We test whether JavaScript engines behave consistently with the language specification.</p>
           </li>
-          <li class="paper" data-topic="security">
-            <p class="venue">IEEE TIFS <span>· 2021</span></p>
-            <h3><a href="https://doi.org/10.1109/tifs.2020.3044773">Combining Graph-Based Learning With Automated Data Collection for Code Vulnerability Detection&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="paper-41" data-topic="compilers" data-year="2020" data-rank="B" data-venue="International Conference on Parallel Architectures and Compilation Techniques" data-doi="10.1145/3410463.3414670">
+            <p class="venue"><span title="International Conference on Parallel Architectures and Compilation Techniques">PACT 2020</span> <span class="meta">· pp. 111–123</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3410463.3414670" aria-label="Deep Program Structure Modeling Through Multi-Relational Graph-based Learning">Deep Program Structure Modeling Through Multi-Relational Graph-based <span class="title-end">Learning&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Guixin Ye, <strong>Zhanyong Tang</strong>, Huanting Wang, Dingyi Fang, Jianbin Fang, Songfang Huang, Zheng Wang</p>
+            <p class="note">We represent several kinds of relationships in a program as a graph so that a learning model can distinguish them.</p>
+          </li>
+          </ol>
+        </section>
+        <section class="area-group" id="area-security" aria-labelledby="label-security">
+          <h3 id="label-security"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-shield"/></svg><span>Software &amp; systems security</span><small>20 papers</small></h3>
+          <ol class="papers">
+          <li class="paper" id="paper-0" data-topic="security" data-year="2026" data-rank="A" data-venue="ACM Conference on Computer and Communications Security" data-doi="10.1145/3830454.3846544">
+            <p class="venue"><span title="ACM Conference on Computer and Communications Security">ACM CCS 2026</span> <span class="meta">· pp. 867–880</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3830454.3846544" aria-label="StickShield: Flexible Acoustic Metamaterial Defense for Securing Microphones Against Voice Attacks">StickShield: Flexible Acoustic Metamaterial Defense for Securing Microphones Against Voice <span class="title-end">Attacks&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Zhiyuan Ning, <strong>Zhanyong Tang</strong>, JiaYi Xing, Rui Hou, Xiaojiang Chen</p>
+            <p class="note">StickShield uses a flexible acoustic material to protect microphones from unwanted voice commands.</p>
+          </li>
+          <li class="paper" id="paper-2" data-topic="security" data-year="2026" data-rank="B" data-venue="Journal of Systems and Software" data-doi="10.1016/j.jss.2026.113023">
+            <p class="venue"><span title="Journal of Systems and Software">JSS 2026</span> <span class="meta">· vol. 242</span> <span class="meta">· Article 113023</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1016/j.jss.2026.113023" aria-label="VIBRANT: Visual in-memory representation analysis for binary similarity detection">VIBRANT: Visual in-memory representation analysis for binary similarity <span class="title-end">detection&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Zixu Wang, Weiyuan Tong, Jianbin Fang, Yuntian Chen, Wei Wang, <strong>Zhanyong Tang</strong></p>
+            <p class="note">VIBRANT compares visual representations of programs in memory to identify similar binaries.</p>
+          </li>
+          <li class="paper" id="paper-7" data-topic="security" data-year="2026" data-rank="A" data-venue="The Web Conference" data-doi="10.1145/3774904.3792646">
+            <p class="venue"><span title="The Web Conference">ACM WWW 2026</span> <span class="meta">· pp. 5657–5666</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://dblp.org/rec/conf/www/NingTHMCZW26" aria-label="SuperEar: Eavesdropping on Mobile Voice Calls via Stealthy Acoustic Metamaterials">SuperEar: Eavesdropping on Mobile Voice Calls via Stealthy Acoustic <span class="title-end">Metamaterials&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Zhiyuan Ning, <strong>Zhanyong Tang</strong>, Juan He, Weizhi Meng, Yuntian Chen, Jie Zhang, Zheng Wang</p>
+            <p class="note">SuperEar examines how the acoustic properties of nearby materials can affect the privacy of mobile calls.</p>
+          </li>
+          <li class="paper" id="paper-8" data-topic="security" data-year="2026" data-rank="A" data-venue="ACM International Joint Conference on Pervasive and Ubiquitous Computing" data-doi="10.1145/3790113">
+            <p class="venue"><span title="ACM International Joint Conference on Pervasive and Ubiquitous Computing">UbiComp · ACM IMWUT 2026</span> <span class="meta">· vol. 10(1)</span> <span class="meta">· pp. 1–28</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3790113" aria-label="MetAegis: Defend Against Physical-layer Wireless Sensing Leakage via Metasurface Obfuscation">MetAegis: Defend Against Physical-layer Wireless Sensing Leakage via Metasurface <span class="title-end">Obfuscation&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Jinjiang Yang, Chenghan Jiang, Jie Zhang, Xinyi Li, Boxuan Yang, Shibo Zhang, Xianjia Meng, Zhuzhu Wang, Dingyi Fang, <strong>Zhanyong Tang</strong></p>
+            <p class="note">MetAegis explores how engineered surfaces can limit what wireless signals reveal about nearby activity.</p>
+          </li>
+          <li class="paper" id="paper-10" data-topic="security" data-year="2026" data-rank="A" data-venue="USENIX Security Symposium" data-doi="">
+            <p class="venue"><span title="USENIX Security Symposium">USENIX Security 2026</span> <span class="meta">· pp. 2783–2802</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/liu-yuzhe" aria-label="Towards Generality: Task-Adaptive Binary Analysis via Semantic Retrieval and Verifiable Reasoning">Towards Generality: Task-Adaptive Binary Analysis via Semantic Retrieval and Verifiable <span class="title-end">Reasoning&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Yuzhe Liu, Zhijie Liu, Zhengmin Yu, Shu Wang, Ling Jiang, Sen Nie, Shi Wu, <strong>Zhanyong Tang</strong>, Yuan Zhang</p>
+            <p class="note">We study how a single system can answer different questions about compiled programs when source code is unavailable.</p>
+          </li>
+          <li class="paper" id="paper-12" data-topic="security" data-year="2026" data-rank="A" data-venue="USENIX Security Symposium" data-doi="">
+            <p class="venue"><span title="USENIX Security Symposium">USENIX Security 2026</span> <span class="meta">· pp. 1127–1146</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/chen-yuntian" aria-label="SoK: Private Transformer-Based Model Inference">SoK: Private Transformer-Based Model <span class="title-end">Inference&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Yuntian Chen, Tianpei Lu, <strong>Zhanyong Tang</strong>, Bingsheng Zhang, Zhiying Shi, Yuxiang Luan, Zhuzhu Wang</p>
+            <p class="note">We compare the privacy guarantees, computing costs, and communication needs of systems that run transformer models on private data.</p>
+          </li>
+          <li class="paper" id="paper-13" data-topic="security" data-year="2025" data-rank="A" data-venue="ACM International Conference on Mobile Computing and Networking" data-doi="10.1145/3680207.3765246">
+            <p class="venue"><span title="ACM International Conference on Mobile Computing and Networking">ACM MobiCom 2025</span> <span class="meta">· pp. 788–801</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3680207.3765246" aria-label="MetaGuardian: Enhancing Voice Assistant Security through Advanced Acoustic Metamaterials">MetaGuardian: Enhancing Voice Assistant Security through Advanced Acoustic <span class="title-end">Metamaterials&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Zhiyuan Ning, Zheng Wang, <strong>Zhanyong Tang</strong></p>
+            <p class="note">MetaGuardian investigates how acoustic materials can help voice assistants reject unwanted commands.</p>
+          </li>
+          <li class="paper" id="paper-15" data-topic="security" data-year="2025" data-rank="A" data-venue="IEEE Transactions on Information Forensics and Security" data-doi="10.1109/tifs.2025.3597233">
+            <p class="venue"><span title="IEEE Transactions on Information Forensics and Security">IEEE TIFS 2025</span> <span class="meta">· vol. 20</span> <span class="meta">· pp. 8876–8890</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/tifs.2025.3597233" aria-label="A Portable and Stealthy Inaudible Voice Attack Based on Acoustic Metamaterials">A Portable and Stealthy Inaudible Voice Attack Based on Acoustic <span class="title-end">Metamaterials&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Zhiyuan Ning, Juan He, <strong>Zhanyong Tang</strong>, Weihang Hu, Xiaojiang Chen</p>
+            <p class="note">We evaluate the security of voice interfaces when a device and its user perceive sound differently.</p>
+          </li>
+          <li class="paper" id="paper-16" data-topic="security" data-year="2025" data-rank="A" data-venue="IEEE Transactions on Information Forensics and Security" data-doi="10.1109/tifs.2025.3584639">
+            <p class="venue"><span title="IEEE Transactions on Information Forensics and Security">IEEE TIFS 2025</span> <span class="meta">· vol. 20</span> <span class="meta">· pp. 7482–7497</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/tifs.2025.3584639" aria-label="Accelerating Private Large Transformers Inference Through Fine-Grained Collaborative Computation">Accelerating Private Large Transformers Inference Through Fine-Grained Collaborative <span class="title-end">Computation&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Yuntian Chen, <strong>Zhanyong Tang</strong>, Tianpei Lu, Bingsheng Zhang, Zhiying Shi, Zheng Wang</p>
+            <p class="note">We investigate how sharing computation between parties can speed up transformer inference while protecting private data.</p>
+          </li>
+          <li class="paper" id="paper-18" data-topic="security" data-year="2025" data-rank="A" data-venue="IEEE Transactions on Dependable and Secure Computing" data-doi="10.1109/tdsc.2024.3525101">
+            <p class="venue"><span title="IEEE Transactions on Dependable and Secure Computing">IEEE TDSC 2025</span> <span class="meta">· vol. 22(3)</span> <span class="meta">· pp. 3121–3136</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/tdsc.2024.3525101" aria-label="Scenario: User-Device Authentication on Smart IoTs Using Commodity RFID">Scenario: User-Device Authentication on Smart IoTs Using Commodity <span class="title-end">RFID&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Weiyuan Tong, <strong>Zhanyong Tang</strong>, Zixu Wang, Huanting Wang, Guixin Ye, Shuangjiao Zhai, Zheng Wang</p>
+            <p class="note">Scenario explores how everyday RFID tags can help connected devices distinguish between users.</p>
+          </li>
+          <li class="paper" id="paper-24" data-topic="security" data-year="2024" data-rank="A" data-venue="International Conference on Software Engineering" data-doi="10.1145/3597503.3639212">
+            <p class="venue"><span title="International Conference on Software Engineering">ICSE 2024</span> <span class="meta">· pp. 1–13</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3597503.3639212" aria-label="Combining Structured Static Code Information and Dynamic Symbolic Traces for Software Vulnerability Prediction">Combining Structured Static Code Information and Dynamic Symbolic Traces for Software Vulnerability <span class="title-end">Prediction&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Huanting Wang, <strong>Zhanyong Tang</strong>, Shin Hwei Tan, Jie Wang, Yuzhe Liu, Hejun Fang, Chunwei Xia, Zheng Wang</p>
+            <p class="note">We compare what a program’s structure and its execution traces tell us about software reliability and security.</p>
+          </li>
+          <li class="paper" id="paper-38" data-topic="security" data-year="2021" data-rank="A" data-venue="IEEE Transactions on Information Forensics and Security" data-doi="10.1109/tifs.2020.3044773">
+            <p class="venue"><span title="IEEE Transactions on Information Forensics and Security">IEEE TIFS 2021</span> <span class="meta">· vol. 16</span> <span class="meta">· pp. 1943–1958</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/tifs.2020.3044773" aria-label="Combining Graph-Based Learning With Automated Data Collection for Code Vulnerability Detection">Combining Graph-Based Learning With Automated Data Collection for Code Vulnerability <span class="title-end">Detection&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Huanting Wang, Guixin Ye, <strong>Zhanyong Tang</strong>, Shin Hwei Tan, Songfang Huang, Dingyi Fang, Yansong Feng, Lizhong Bian, Zheng Wang</p>
+            <p class="note">We investigate how the training data and the way a model represents code affect its assessment of software security.</p>
           </li>
-          <li class="paper" data-topic="sensing">
-            <p class="venue">ACM MobiCom <span>· 2018</span></p>
-            <h3><a href="https://doi.org/10.1145/3241539.3241570">CrossSense: Towards Cross-Site and Large-Scale WiFi Sensing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
-            <p class="authors">Jie Zhang, <strong>Zhanyong Tang</strong>, Meng Li, Dingyi Fang, Petteri Nurmi, Zheng Wang</p>
+          <li class="paper" id="paper-39" data-topic="security" data-year="2020" data-rank="B" data-venue="Computers &amp; Security" data-doi="10.1016/j.cose.2020.102072">
+            <p class="venue"><span title="Computers &amp; Security">Computers &amp; Security 2020</span> <span class="meta">· vol. 99</span> <span class="meta">· Article 102072</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1016/j.cose.2020.102072" aria-label="Semantics-Aware Obfuscation Scheme Prediction for Binary">Semantics-Aware Obfuscation Scheme Prediction for <span class="title-end">Binary&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Yujie Zhao, <strong>Zhanyong Tang</strong>, Guixin Ye, Dongxu Peng, Dingyi Fang, Xiaojiang Chen, Zheng Wang</p>
+            <p class="note">We study what the behavior of compiled programs reveals about the software protections they use.</p>
           </li>
-          <li class="paper" data-topic="sensing">
-            <p class="venue">ACM IMWUT <span>· 2018</span></p>
-            <h3><a href="https://doi.org/10.1145/3264908">SleepGuard: Capturing Rich Sleep Information Using Smartwatch Sensing Data&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a></h3>
+          <li class="paper" id="paper-43" data-topic="security" data-year="2020" data-rank="B" data-venue="Computers &amp; Security" data-doi="10.1016/j.cose.2020.101821">
+            <p class="venue"><span title="Computers &amp; Security">Computers &amp; Security 2020</span> <span class="meta">· vol. 94</span> <span class="meta">· Article 101821</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1016/j.cose.2020.101821" aria-label="Compile-Time Code Virtualization for Android Applications">Compile-Time Code Virtualization for Android <span class="title-end">Applications&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Yujie Zhao, <strong>Zhanyong Tang</strong>, Guixin Ye, Dongxu Peng, Dingyi Fang, Xiaojiang Chen, Zheng Wang</p>
+            <p class="note">We study how a compiler can protect code in Android applications through virtualization.</p>
+          </li>
+          <li class="paper" id="paper-45" data-topic="security" data-year="2020" data-rank="B" data-venue="ACM Transactions on Privacy and Security" data-doi="10.1145/3378446">
+            <p class="venue"><span title="ACM Transactions on Privacy and Security">ACM TOPS 2020</span> <span class="meta">· vol. 23(2)</span> <span class="meta">· pp. 1–29</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3378446" aria-label="Using Generative Adversarial Networks to Break and Protect Text Captchas">Using Generative Adversarial Networks to Break and Protect Text <span class="title-end">Captchas&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Guixin Ye, <strong>Zhanyong Tang</strong>, Dingyi Fang, Zhanxing Zhu, Yansong Feng, Pengfei Xu, Xiaojiang Chen, Jungong Han, Zheng Wang</p>
+            <p class="note">This follow-up to our CCS study evaluates the resilience of text CAPTCHAs and considers ways to improve their design.</p>
+          </li>
+          <li class="paper" id="paper-57" data-topic="security" data-year="2019" data-rank="B" data-venue="Computers &amp; Security" data-doi="10.1016/j.cose.2018.09.017">
+            <p class="venue"><span title="Computers &amp; Security">Computers &amp; Security 2019</span> <span class="meta">· vol. 80</span> <span class="meta">· pp. 273–290</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1016/j.cose.2018.09.017" aria-label="Find Me a Safe Zone: A Countermeasure for Channel State Information Based Attacks">Find Me a Safe Zone: A Countermeasure for Channel State Information Based <span class="title-end">Attacks&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Jie Zhang, <strong>Zhanyong Tang</strong>, Meng Li, Dingyi Fang, Xiaojiang Chen, Zheng Wang</p>
+            <p class="note">We examine how to protect personal information that changes in wireless signals can reveal.</p>
+          </li>
+          <li class="paper" id="captcha-2018" data-topic="security" data-year="2018" data-rank="A" data-venue="ACM Conference on Computer and Communications Security" data-doi="10.1145/3243734.3243754">
+            <p class="venue"><span title="ACM Conference on Computer and Communications Security">ACM CCS 2018</span> <span class="meta">· pp. 332–348</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3243734.3243754" aria-label="Yet Another Text Captcha Solver: A Generative Adversarial Network Based Approach">Yet Another Text Captcha Solver: A Generative Adversarial Network Based <span class="title-end">Approach&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Guixin Ye, <strong>Zhanyong Tang</strong>, Dingyi Fang, Zhanxing Zhu, Yansong Feng, Pengfei Xu, Xiaojiang Chen, Zheng Wang</p>
+            <p class="note">We evaluate how reliably text CAPTCHAs distinguish people from automated systems as image recognition improves.</p>
+          </li>
+          <li class="paper" id="paper-63" data-topic="security" data-year="2018" data-rank="B" data-venue="ACM Transactions on Privacy and Security" data-doi="10.1145/3230740">
+            <p class="venue"><span title="ACM Transactions on Privacy and Security">ACM TOPS 2018</span> <span class="meta">· vol. 21(4)</span> <span class="meta">· pp. 1–31</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3230740" aria-label="A Video-based Attack for Android Pattern Lock">A Video-based Attack for Android Pattern <span class="title-end">Lock&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Guixin Ye, <strong>Zhanyong Tang</strong>, Dingyi Fang, Xiaojiang Chen, Willy Wolff, Adam J. Aviv, Zheng Wang</p>
+            <p class="note">This journal article extends our NDSS study of privacy risks associated with Android pattern locks.</p>
+          </li>
+          <li class="paper" id="paper-69" data-topic="security" data-year="2018" data-rank="B" data-venue="Computers &amp; Security" data-doi="10.1016/j.cose.2018.01.008">
+            <p class="venue"><span title="Computers &amp; Security">Computers &amp; Security 2018</span> <span class="meta">· vol. 74</span> <span class="meta">· pp. 202–220</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1016/j.cose.2018.01.008" aria-label="Enhance Virtual-Machine-Based Code Obfuscation Security Through Dynamic Bytecode Scheduling">Enhance Virtual-Machine-Based Code Obfuscation Security Through Dynamic Bytecode <span class="title-end">Scheduling&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Kaiyuan Kuang, <strong>Zhanyong Tang</strong>, Xiaoqing Gong, Dingyi Fang, Xiaojiang Chen, Zheng Wang</p>
+            <p class="note">We examine the security of software protections that use a virtual machine to run code.</p>
+          </li>
+          <li class="paper" id="android-2017" data-topic="security" data-year="2017" data-rank="A" data-venue="Network and Distributed System Security Symposium" data-doi="10.14722/ndss.2017.23130">
+            <p class="venue"><span title="Network and Distributed System Security Symposium">NDSS 2017</span>  <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.14722/ndss.2017.23130" aria-label="Cracking Android Pattern Lock in Five Attempts">Cracking Android Pattern Lock in Five <span class="title-end">Attempts&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Guixin Ye, <strong>Zhanyong Tang</strong>, Dingyi Fang, Xiaojiang Chen, Kwang In Kim, Ben Taylor, Zheng Wang</p>
+            <p class="note">We assess the privacy of Android pattern locks and what the findings mean for mobile authentication design.</p>
+          </li>
+          </ol>
+        </section>
+        <section class="area-group" id="area-sensing" aria-labelledby="label-sensing">
+          <h3 id="label-sensing"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-waves"/></svg><span>Wireless &amp; mobile sensing</span><small>17 papers</small></h3>
+          <ol class="papers">
+          <li class="paper" id="paper-29" data-topic="sensing" data-year="2023" data-rank="A" data-venue="IEEE/ACM Transactions on Networking" data-doi="10.1109/tnet.2022.3196744">
+            <p class="venue"><span title="IEEE/ACM Transactions on Networking">IEEE/ACM ToN 2023</span> <span class="meta">· vol. 31(2)</span> <span class="meta">· pp. 590–605</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/tnet.2022.3196744" aria-label="Toward Wide-Area Contactless Wireless Sensing">Toward Wide-Area Contactless Wireless <span class="title-end">Sensing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Lili Chen, Kai Chen, Jie Xiong, Ke Li, Sunghoon Ivan Lee, Fuwei Wang, <strong>Zhanyong Tang</strong>, Zheng Wang, Dingyi Fang, Xiaojiang Chen</p>
+            <p class="note">We examine how far wireless sensing can reach when people carry no dedicated tracking device.</p>
+          </li>
+          <li class="paper" id="paper-32" data-topic="sensing" data-year="2021" data-rank="A" data-venue="ACM International Conference on Mobile Computing and Networking" data-doi="10.1145/3447993.3483253">
+            <p class="venue"><span title="ACM International Conference on Mobile Computing and Networking">ACM MobiCom 2021</span> <span class="meta">· pp. 309–322</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3447993.3483253" aria-label="RISE: Robust Wireless Sensing Using Probabilistic and Statistical Assessments">RISE: Robust Wireless Sensing Using Probabilistic and Statistical <span class="title-end">Assessments&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Shuangjiao Zhai, <strong>Zhanyong Tang</strong>, Petteri Nurmi, Dingyi Fang, Xiaojiang Chen, Zheng Wang</p>
+            <p class="note">RISE assesses uncertainty in wireless measurements to make sensing more reliable as conditions change.</p>
+          </li>
+          <li class="paper" id="paper-35" data-topic="sensing" data-year="2021" data-rank="B" data-venue="Computer Networks" data-doi="10.1016/j.comnet.2021.107990">
+            <p class="venue"><span title="Computer Networks">Computer Networks 2021</span> <span class="meta">· vol. 191</span> <span class="meta">· Article 107990</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1016/j.comnet.2021.107990" aria-label="Towards Practical 3D Ultrasound Sensing on Commercial-Off-the-Shelf Mobile Devices">Towards Practical 3D Ultrasound Sensing on Commercial-Off-the-Shelf Mobile <span class="title-end">Devices&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Shuangjiao Zhai, Guixin Ye, <strong>Zhanyong Tang</strong>, Jie Ren, Dingyi Fang, Baoying Liu, Zheng Wang</p>
+            <p class="note">We explore whether ordinary mobile devices can use ultrasound to sense motion in three dimensions.</p>
+          </li>
+          <li class="paper" id="paper-36" data-topic="sensing" data-year="2021" data-rank="A" data-venue="ACM International Joint Conference on Pervasive and Ubiquitous Computing" data-doi="10.1145/3448100">
+            <p class="venue"><span title="ACM International Joint Conference on Pervasive and Ubiquitous Computing">UbiComp · ACM IMWUT 2021</span> <span class="meta">· vol. 5(1)</span> <span class="meta">· pp. 1–23</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3448100" aria-label="CrossGR: Accurate and Low-Cost Cross-Target Gesture Recognition Using Wi-Fi">CrossGR: Accurate and Low-Cost Cross-Target Gesture Recognition Using <span class="title-end">Wi-Fi&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Xinyi Li, Liqiong Chang, Fangfang Song, Ju Wang, Xiaojiang Chen, <strong>Zhanyong Tang</strong>, Zheng Wang</p>
+            <p class="note">CrossGR studies how well a Wi-Fi gesture recognizer trained on one person works for another.</p>
+          </li>
+          <li class="paper" id="paper-42" data-topic="sensing" data-year="2020" data-rank="A" data-venue="IEEE International Conference on Computer Communications" data-doi="10.1109/infocom41043.2020.9155489">
+            <p class="venue"><span title="IEEE International Conference on Computer Communications">IEEE INFOCOM 2020</span> <span class="meta">· pp. 119–128</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/infocom41043.2020.9155489" aria-label="Camel: Smart, Adaptive Energy Optimization for Mobile Web Interactions">Camel: Smart, Adaptive Energy Optimization for Mobile Web <span class="title-end">Interactions&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Jie Ren, Lu Yuan, Petteri Nurmi, Xiaoming Wang, Miao Ma, Ling Gao, <strong>Zhanyong Tang</strong>, Jie Zheng, Zheng Wang</p>
+            <p class="note">Camel adapts energy use to the way people interact with web pages on mobile devices.</p>
+          </li>
+          <li class="paper" id="tagtag-2019" data-topic="sensing" data-year="2019" data-rank="B" data-venue="ACM Conference on Embedded Networked Sensor Systems" data-doi="10.1145/3356250.3360027">
+            <p class="venue"><span title="ACM Conference on Embedded Networked Sensor Systems">ACM SenSys 2019</span> <span class="meta">· pp. 338–350</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3356250.3360027" aria-label="Tagtag: Material Sensing with Commodity RFID">Tagtag: Material Sensing with Commodity <span class="title-end">RFID&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Binbin Xie, Jie Xiong, Xiaojiang Chen, Eugene Chai, Liyao Li, <strong>Zhanyong Tang</strong>, Dingyi Fang</p>
+            <p class="note">Tagtag uses ordinary RFID tags to distinguish the materials of nearby objects.</p>
+          </li>
+          <li class="paper" id="paper-50" data-topic="sensing" data-year="2019" data-rank="B" data-venue="ACM Conference on Embedded Networked Sensor Systems" data-doi="10.1145/3356250.3360031">
+            <p class="venue"><span title="ACM Conference on Embedded Networked Sensor Systems">ACM SenSys 2019</span> <span class="meta">· pp. 258–270</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3356250.3360031" aria-label="WideSee: Towards Wide-Area Contactless Wireless Sensing">WideSee: Towards Wide-Area Contactless Wireless <span class="title-end">Sensing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Lili Chen, Jie Xiong, Xiaojiang Chen, Sunghoon Ivan Lee, Kai Chen, Dianhe Han, Dingyi Fang, <strong>Zhanyong Tang</strong>, Zheng Wang</p>
+            <p class="note">WideSee explores how to detect human activity across a large area without requiring people to wear sensors.</p>
+          </li>
+          <li class="paper" id="paper-53" data-topic="sensing" data-year="2019" data-rank="B" data-venue="IEEE International Conference on Distributed Computing Systems" data-doi="10.1109/icdcs.2019.00075">
+            <p class="venue"><span title="IEEE International Conference on Distributed Computing Systems">IEEE ICDCS 2019</span> <span class="meta">· pp. 700–710</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1109/icdcs.2019.00075" aria-label="WiMi: Target Material Identification with Commodity Wi-Fi Devices">WiMi: Target Material Identification with Commodity Wi-Fi <span class="title-end">Devices&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Chao Feng, Jie Xiong, Liqiong Chang, Ju Wang, Xiaojiang Chen, Dingyi Fang, <strong>Zhanyong Tang</strong></p>
+            <p class="note">WiMi investigates whether ordinary Wi-Fi devices can distinguish the materials that objects are made of.</p>
+          </li>
+          <li class="paper" id="paper-56" data-topic="sensing" data-year="2019" data-rank="B" data-venue="ACM Transactions on Sensor Networks" data-doi="10.1145/3309701">
+            <p class="venue"><span title="ACM Transactions on Sensor Networks">ACM TOSN 2019</span> <span class="meta">· vol. 15(2)</span> <span class="meta">· pp. 1–27</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1145/3309701" aria-label="Low-Cost and Robust Geographic Opportunistic Routing in a Strip Topology Wireless Network">Low-Cost and Robust Geographic Opportunistic Routing in a Strip Topology Wireless <span class="title-end">Network&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Chen Liu, Dingyi Fang, Xinyan Liu, Dan Xu, Xiaojiang Chen, Chieh-Jan Mike Liang, Baoying Liu, <strong>Zhanyong Tang</strong></p>
+            <p class="note">We study how to deliver sensor data reliably when network nodes lie along a narrow strip.</p>
+          </li>
+          <li class="paper" id="sleepguard-2018" data-topic="sensing" data-year="2018" data-rank="A" data-venue="ACM International Joint Conference on Pervasive and Ubiquitous Computing" data-doi="10.1145/3264908">
+            <p class="venue"><span title="ACM International Joint Conference on Pervasive and Ubiquitous Computing">UbiComp · ACM IMWUT 2018</span> <span class="meta">· vol. 2(3)</span> <span class="meta">· pp. 1–34</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3264908" aria-label="SleepGuard: Capturing Rich Sleep Information Using Smartwatch Sensing Data">SleepGuard: Capturing Rich Sleep Information Using Smartwatch Sensing <span class="title-end">Data&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
             <p class="authors">Liqiong Chang, Jiaqi Lu, Ju Wang, Xiaojiang Chen, Dingyi Fang, <strong>Zhanyong Tang</strong>, Petteri Nurmi, Zheng Wang</p>
+            <p class="note">SleepGuard uses smartwatch data to track sleeping positions and movements throughout the night.</p>
           </li>
-        </ol>
-        <button type="button" id="more" aria-controls="papers" aria-expanded="false" hidden><span>Show all publications</span> <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-down"/></svg></button>
+          <li class="paper" id="paper-64" data-topic="sensing" data-year="2018" data-rank="A" data-venue="ACM International Conference on Mobile Computing and Networking" data-doi="10.1145/3241539.3241570">
+            <p class="venue"><span title="ACM International Conference on Mobile Computing and Networking">ACM MobiCom 2018</span> <span class="meta">· pp. 305–320</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3241539.3241570" aria-label="CrossSense: Towards Cross-Site and Large-Scale WiFi Sensing">CrossSense: Towards Cross-Site and Large-Scale WiFi <span class="title-end">Sensing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Jie Zhang, <strong>Zhanyong Tang</strong>, Meng Li, Dingyi Fang, Petteri Nurmi, Zheng Wang</p>
+            <p class="note">CrossSense studies how to reuse Wi-Fi activity recognition models in places where they were never trained.</p>
+          </li>
+          <li class="paper" id="paper-65" data-topic="sensing" data-year="2018" data-rank="B" data-venue="Computer Networks" data-doi="10.1016/j.comnet.2018.03.017">
+            <p class="venue"><span title="Computer Networks">Computer Networks 2018</span> <span class="meta">· vol. 139</span> <span class="meta">· pp. 48–59</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1016/j.comnet.2018.03.017" aria-label="Maximizing Throughput for Low Duty-Cycled Sensor Networks">Maximizing Throughput for Low Duty-Cycled Sensor <span class="title-end">Networks&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Dan Xu, Wenli Jiao, Zhuang Yin, Junjie Huang, Yao Peng, Xiaojiang Chen, Dingyi Fang, <strong>Zhanyong Tang</strong></p>
+            <p class="note">We investigate how to move more data through a sensor network when its nodes spend most of their time asleep.</p>
+          </li>
+          <li class="paper" id="paper-66" data-topic="sensing" data-year="2018" data-rank="B" data-venue="International Joint Conference on Artificial Intelligence" data-doi="10.24963/ijcai.2018/146">
+            <p class="venue"><span title="International Joint Conference on Artificial Intelligence">IJCAI 2018</span> <span class="meta">· pp. 1050–1056</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.24963/ijcai.2018/146" aria-label="Evaluating Brush Movements for Chinese Calligraphy: A Computer Vision Based Approach">Evaluating Brush Movements for Chinese Calligraphy: A Computer Vision Based <span class="title-end">Approach&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Pengfei Xu, Lei Wang, Ziyu Guan, Xia Zheng, Xiaojiang Chen, <strong>Zhanyong Tang</strong>, Dingyi Fang, Xiaoqing Gong, Zheng Wang</p>
+            <p class="note">We use computer vision to evaluate the way a writer moves a brush during Chinese calligraphy practice.</p>
+          </li>
+          <li class="paper" id="paper-71" data-topic="sensing" data-year="2018" data-rank="B" data-venue="IEEE International Conference on Pervasive Computing and Communications" data-doi="10.1109/percom.2018.8444586">
+            <p class="venue"><span title="IEEE International Conference on Pervasive Computing and Communications">IEEE PerCom 2018</span> <span class="meta">· pp. 1–10</span> <span class="rank">CCF B</span> </p>
+            <h4><a href="https://doi.org/10.1109/percom.2018.8444586" aria-label="Towards Large-Scale RFID Positioning: A Low-cost, High-precision Solution Based on Compressive Sensing">Towards Large-Scale RFID Positioning: A Low-cost, High-precision Solution Based on Compressive <span class="title-end">Sensing&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Liqiong Chang, Xinyi Li, Ju Wang, Haining Meng, Xiaojiang Chen, Dingyi Fang, <strong>Zhanyong Tang</strong>, Zheng Wang</p>
+            <p class="note">We study how to locate large numbers of RFID tags accurately while keeping equipment costs low.</p>
+          </li>
+          <li class="paper" id="paper-72" data-topic="sensing" data-year="2018" data-rank="A" data-venue="ACM International Joint Conference on Pervasive and Ubiquitous Computing" data-doi="10.1145/3161191">
+            <p class="venue"><span title="ACM International Joint Conference on Pervasive and Ubiquitous Computing">UbiComp · ACM IMWUT 2018</span> <span class="meta">· vol. 1(4)</span> <span class="meta">· pp. 1–19</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1145/3161191" aria-label="RF-Copybook: A Millimeter Level Calligraphy Copybook Based on Commodity RFID">RF-Copybook: A Millimeter Level Calligraphy Copybook Based on Commodity <span class="title-end">RFID&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Liqiong Chang, Jie Xiong, Ju Wang, Xiaojiang Chen, Yu Wang, <strong>Zhanyong Tang</strong>, Dingyi Fang</p>
+            <p class="note">RF-Copybook uses RFID to record fine brush movements during Chinese calligraphy practice.</p>
+          </li>
+          <li class="paper" id="paper-80" data-topic="sensing" data-year="2017" data-rank="A" data-venue="IEEE/ACM Transactions on Networking" data-doi="10.1109/tnet.2017.2669339">
+            <p class="venue"><span title="IEEE/ACM Transactions on Networking">IEEE/ACM ToN 2017</span> <span class="meta">· vol. 25(4)</span> <span class="meta">· pp. 1994–2007</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/tnet.2017.2669339" aria-label="FitLoc: Fine-Grained and Low-Cost Device-Free Localization for Multiple Targets Over Various Areas">FitLoc: Fine-Grained and Low-Cost Device-Free Localization for Multiple Targets Over Various <span class="title-end">Areas&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Liqiong Chang, Xiaojiang Chen, Yu Wang, Dingyi Fang, Ju Wang, Tianzhang Xing, <strong>Zhanyong Tang</strong></p>
+            <p class="note">The journal version of FitLoc examines how accurately a wireless system can locate several people across different spaces.</p>
+          </li>
+          <li class="paper" id="paper-800" data-topic="sensing" data-year="2016" data-rank="A" data-venue="IEEE International Conference on Computer Communications" data-doi="10.1109/infocom.2016.7524390">
+            <p class="venue"><span title="IEEE International Conference on Computer Communications">IEEE INFOCOM 2016</span> <span class="meta">· pp. 1–9</span> <span class="rank">CCF A</span> </p>
+            <h4><a href="https://doi.org/10.1109/infocom.2016.7524390" aria-label="FitLoc: Fine-Grained and Low-Cost Device-Free Localization for Multiple Targets Over Various Areas">FitLoc: Fine-Grained and Low-Cost Device-Free Localization for Multiple Targets Over Various <span class="title-end">Areas&nbsp;<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></span></a></h4>
+            <p class="authors">Liqiong Chang, Xiaojiang Chen, Yu Wang, Dingyi Fang, Ju Wang, Tianzhang Xing, <strong>Zhanyong Tang</strong></p>
+            <p class="note">FitLoc studies how to locate several people without asking them to carry a phone, tag, or other device.</p>
+          </li>
+          </ol>
+        </section>
+        </div>
+        </div>
+        <p class="pub-note">Each paper appears once under its primary research area. Venue labels follow the <a href="https://lib.zjgsu.edu.cn/_upload/article/files/f5/b1/f4f7201343b88c0f10564f590ebe/854a3c68-36a6-4698-a359-5184d5e30a0c.pdf">2026 CCF list</a>. The four ACM IMWUT papers carry the label for <a href="https://www.ubicomp.org/ubicomp-iswc-2026/imwut-papers/">UbiComp’s main technical track</a>.</p>
+        <a class="detail-link" href="#publications">Back to publications <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#ic-up"/></svg></a>
       </div>
     </section>
     <section id="projects" class="row">
@@ -380,7 +727,7 @@ Reference for the page structure: https://zwang4.github.io/
           <li><time datetime="2019">2019</time><span><strong><a href="https://tc.ccf.org.cn/tcss/zwhdt/zwhxw/2021-12-22/751953.shtml">ACM China Rising Star Award</a></strong>, Xi’an Chapter</span></li>
           <li><time datetime="2018">2018</time><span><strong>Shaanxi Science and Technology Award, Second Prize</strong><small>For research on evaluating and protecting digital content.</small></span></li>
         </ul>
-        <p>Our papers received Best Paper nominations at ACM CCS 2018 and ACM SenSys 2019.</p>
+        <p>Our <a href="#captcha-2018">paper on text CAPTCHAs</a> was a Best Paper Award finalist at ACM CCS 2018. Our work on wireless sensing also received a Best Paper nomination at ACM SenSys 2019.</p>
         <h3 class="sub">Professional service</h3>
         <p>I am an executive member of two CCF technical committees, one on system software and the other on the Internet of Things. I also serve on the board of the Shaanxi Computer Federation.</p>
       </div>
@@ -477,31 +824,87 @@ Reference for the page structure: https://zwang4.github.io/
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
   window.addEventListener('load',schedule);
-  const filters=document.querySelector('.filters');
-  const choices=Array.from(filters.querySelectorAll('button'));
-  const more=document.querySelector('#more');
-  const papers=Array.from(document.querySelectorAll('.paper'));
-  let selected='all',expanded=false;
-  const limit=5;
+  const tools=document.querySelector('#tools');
+  const tablist=document.querySelector('.pub-tabs');
+  const tabs=[...tablist.querySelectorAll('[role="tab"]')];
+  const panel=document.querySelector('#publication-panel');
+  const query=tools.querySelector('#query');
+  const year=tools.querySelector('#year');
+  const clear=tools.querySelector('#clear');
+  const summaries=tools.querySelector('#summaries');
+  const papers=document.querySelector('#papers');
+  const entries=[...papers.querySelectorAll('.paper')];
+  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[^a-z0-9+#]+/g,' ').trim();
+  const texts=entries.map(p=>normalize([p.textContent,p.dataset.venue,p.dataset.doi].join(' ')));
+  const groups=[...papers.querySelectorAll('.area-group')];
+  let area='all';
   function showPapers(){
-    const available=papers.filter(p=>selected==='all'||p.dataset.topic.split(' ').includes(selected));
-    const shown=selected==='all'&&!expanded?available.slice(0,limit):available;
-    choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));
-    papers.forEach(p=>p.hidden=!shown.includes(p));
-    more.hidden=selected!=='all'||available.length<=limit;
-    more.setAttribute('aria-expanded',String(expanded));
-    more.querySelector('span').textContent=expanded?'Show fewer papers':'Show all '+available.length+' papers';
-    document.querySelector('#results').textContent='Showing '+shown.length+' of '+available.length+' papers.';
+    const counts=Object.fromEntries(tabs.map(tab=>[tab.dataset.area,0]));
+    const words=normalize(query.value).split(' ').filter(Boolean);
+    entries.forEach((p,i)=>{
+      const matches=(!year.value||year.value===p.dataset.year)&&words.every(w=>texts[i].includes(w));
+      if(matches){counts.all++;counts[p.dataset.topic]++}
+      p.hidden=!matches||(area!=='all'&&p.dataset.topic!==area);
+    });
+    groups.forEach(group=>{
+      const n=group.querySelectorAll('.paper:not([hidden])').length;
+      group.hidden=n===0;
+      group.querySelector('h3 small').textContent=n+(n===1?' paper':' papers');
+    });
+    tabs.forEach(tab=>{
+      const selected=tab.dataset.area===area;
+      tab.setAttribute('aria-selected',String(selected));
+      tab.tabIndex=selected?0:-1;
+      tab.querySelector('small').textContent=counts[tab.dataset.area];
+      if(selected)panel.setAttribute('aria-labelledby',tab.id);
+    });
+    clear.hidden=!year.value&&!query.value;
+    const n=counts[area];
+    document.querySelector('#results').textContent=n
+      ? (clear.hidden?'':n+(n===1?' result':' results'))
+      : 'No matching papers';
+    papers.classList.toggle('brief',!summaries.checked);
     schedule();
   }
-  choices.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;expanded=false;showPapers()}));
-  more.addEventListener('click',()=>{
-    expanded=!expanded;
+  function selectArea(next,clearSearch=false){
+    area=next;
+    if(clearSearch)query.value=year.value='';
     showPapers();
-    if(!expanded)document.querySelector('#publications').scrollIntoView();
+  }
+  function activate(tab){
+    const scrolled=tools.getBoundingClientRect().top<tablist.getBoundingClientRect().bottom-1;
+    selectArea(tab.dataset.area);
+    if(scrolled)document.querySelector('#publications').scrollIntoView({behavior:'instant'});
+    tab.focus({preventScroll:true});
+  }
+  tabs.forEach(tab=>tab.addEventListener('click',()=>activate(tab)));
+  tablist.addEventListener('keydown',event=>{
+    const i=tabs.indexOf(event.target);
+    if(i<0||event.altKey||event.ctrlKey||event.metaKey)return;
+    const index={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,
+      Home:0,End:tabs.length-1}[event.key];
+    if(index===undefined)return;
+    event.preventDefault();
+    activate(tabs[index]);
   });
-  filters.hidden=false;
+  query.addEventListener('input',showPapers);
+  for(const control of [year,summaries])control.addEventListener('change',showPapers);
+  clear.addEventListener('click',()=>{selectArea(area,true);query.focus({preventScroll:true})});
+  function reveal(hash){
+    const target=document.getElementById(hash.slice(1));
+    if(target?.matches('.area-group'))selectArea(target.id.slice(5),true);
+    else if(target?.matches('.paper'))selectArea(target.dataset.topic,true);
+  }
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(link&&!event.defaultPrevented&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey)reveal(link.hash);
+  });
+  window.addEventListener('hashchange',()=>reveal(location.hash));
+  panel.setAttribute('role','tabpanel');
+  tools.hidden=tablist.hidden=false;
   showPapers();
+  reveal(location.hash);
 })();
 
 </script>
